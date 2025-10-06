@@ -1,0 +1,877 @@
+{
+	"info": {
+		"_postman_id": "0f60537a-76dd-4ecd-9528-bc42438e2add",
+		"name": "Hillel Qauto API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "47382279",
+		"_collection_link": "https://artempkh-8422498.postman.co/workspace/d08cfc33-e4af-4ce7-86fa-5f34d418b831/collection/47382279-0f60537a-76dd-4ecd-9528-bc42438e2add?action=share&source=collection_link&creator=47382279"
+	},
+	"item": [
+		{
+			"name": "signup",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let randomEmail = \"test\" + Math.floor(Math.random() * 10000) + \"@test.com\";\r",
+							"let randomFirstName = \"Name\" + Math.floor(Math.random() * 1000);\r",
+							"let randomLastName = \"LastName\" + Math.floor(Math.random() * 1000);\r",
+							"pm.collectionVariables.set(\"randomEmail\", randomEmail);\r",
+							"pm.collectionVariables.set(\"randomFirstName\", randomFirstName);\r",
+							"pm.collectionVariables.set(\"randomLastName\", randomLastName);\r",
+							"pm.collectionVariables.set(\"password\", \"Qwerty12345\");"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Статус 201 OK\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"ExpectData\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.data).to.have.property(\"userId\");\r",
+							"    pm.expect(json.data).to.have.property(\"distanceUnits\");\r",
+							"    pm.expect(json.data).to.have.property(\"currency\");\r",
+							" });\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"currency is usd\", function () {\r",
+							"    pm.expect(pm.response.json().data.currency).to.eql(\"usd\");\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"name\": \"{{$randomFirstName}}\",\r\n  \"lastName\": \"{{$randomLastName}}\",\r\n  \"email\": \"{{randomEmail}}\",\r\n  \"password\": \"Qwerty12345\",\r\n  \"repeatPassword\": \"Qwerty12345\"\r\n\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{projectURL}}auth/signup",
+					"host": [
+						"{{projectURL}}auth"
+					],
+					"path": [
+						"signup"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://qauto.forstudy.space/api/auth/signup' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"name\": \"John\",\r\n  \"lastName\": \"Dou\",\r\n  \"email\": \"test@test.com\",\r\n  \"password\": \"Qwerty12345\",\r\n  \"repeatPassword\": \"Qwerty12345\"\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "signin",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Статус 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"ExpectData\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.data).to.have.property(\"userId\");\r",
+							"    pm.expect(json.data).to.have.property(\"distanceUnits\");\r",
+							"    pm.expect(json.data).to.have.property(\"currency\");\r",
+							" });\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"currency is usd\", function () {\r",
+							"    pm.expect(pm.response.json().data.currency).to.eql(\"usd\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"email\": \"{{randomEmail}}\",\r\n  \"password\": \"Qwerty12345\",\r\n  \"remember\": false\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{projectURL}}auth/signin",
+					"host": [
+						"{{projectURL}}auth"
+					],
+					"path": [
+						"signin"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://qauto.forstudy.space/api/auth/signin' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"email\": \"test@test.com\",\r\n  \"password\": \"Qwerty12345\",\r\n  \"remember\": false\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "Editprofile",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Статус 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"ExpectData\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.data).to.have.property(\"userId\");\r",
+							"    pm.expect(json.data).to.have.property(\"name\");\r",
+							"    pm.expect(json.data).to.have.property(\"lastName\");\r",
+							" });\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"country is Ukraine\", function () {\r",
+							"    pm.expect(pm.response.json().data.country).to.eql(\"Ukraine\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "",
+						"value": "",
+						"type": "text",
+						"disabled": true
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"photo\": \"user-1621352948859.jpg\",\r\n  \"name\": \"Johna\",\r\n  \"lastName\": \"Doua\",\r\n  \"dateBirth\": \"2021-03-17T15:21:05.000Z\",\r\n  \"country\": \"Ukraine\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{projectURL}}users/profile",
+					"host": [
+						"{{projectURL}}users"
+					],
+					"path": [
+						"profile"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'PUT' \\\r\n  'https://qauto.forstudy.space/api/users/profile' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"photo\": \"user-1621352948859.jpg\",\r\n  \"name\": \"John\",\r\n  \"lastName\": \"Dou\",\r\n  \"dateBirth\": \"2021-03-17T15:21:05.000Z\",\r\n  \"country\": \"Ukraine\"\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "Edits user's settings(km)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Статус 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"ExpectData\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.data).to.have.property(\"currency\");\r",
+							"    pm.expect(json.data).to.have.property(\"distanceUnits\");\r",
+							"     });\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"distanceUnits in miles\", function () {\r",
+							"    pm.expect(pm.response.json().data.distanceUnits).to.eql(\"ml\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"currency\": \"usd\",\r\n  \"distanceUnits\": \"ml\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{projectURL}}users/settings",
+					"host": [
+						"{{projectURL}}users"
+					],
+					"path": [
+						"settings"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'PUT' \\\r\n  'https://qauto.forstudy.space/api/users/settings' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"currency\": \"usd\",\r\n  \"distanceUnits\": \"ml\"\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "Creates new car",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let response = pm.response.json();\r",
+							"pm.collectionVariables.set(\"lastCarId\", response.data.id);\r",
+							"\r",
+							"pm.test(\"Статус 201 OK\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"ExpectData\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.data).to.have.property(\"id\");\r",
+							"    pm.expect(json.data).to.have.property(\"initialMileage\");\r",
+							"    pm.expect(json.data).to.have.property(\"mileage\");\r",
+							"    pm.expect(json.data).to.have.property(\"brand\");\r",
+							"    pm.expect(json.data).to.have.property(\"model\");\r",
+							" });\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Car ID is correct\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    let responseId = jsonData.data.id;\r",
+							"    let expectedId = pm.collectionVariables.get(\"lastCarId\")\r",
+							"    pm.expect(responseId).to.eql(Number(expectedId));\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"carBrandId\": 1,\r\n  \"carModelId\": 1,\r\n  \"mileage\": 122\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{projectURL}}cars",
+					"host": [
+						"{{projectURL}}cars"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://qauto.forstudy.space/api/cars' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"carBrandId\": 1,\r\n  \"carModelId\": 1,\r\n  \"mileage\": 122\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "Edits existing car(id_!)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Статус 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"ExpectData\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.data).to.have.property(\"id\");\r",
+							"    pm.expect(json.data).to.have.property(\"initialMileage\");\r",
+							"    pm.expect(json.data).to.have.property(\"mileage\");\r",
+							"    pm.expect(json.data).to.have.property(\"brand\");\r",
+							"    pm.expect(json.data).to.have.property(\"model\");\r",
+							" });\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Car ID is correct\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    let responseId = jsonData.data.id;\r",
+							"    let expectedId = pm.collectionVariables.get(\"lastCarId\")\r",
+							"    pm.expect(responseId).to.eql(Number(expectedId));\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"carBrandId\":  1,\r\n  \"carModelId\": 1,\r\n  \"mileage\": 124\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{projectURL}}cars/{{lastCarId}}",
+					"host": [
+						"{{projectURL}}cars"
+					],
+					"path": [
+						"{{lastCarId}}"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'PUT' \\\r\n  'https://qauto.forstudy.space/api/cars/8444' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"carBrandId\": 1,\r\n  \"carModelId\": 1,\r\n  \"mileage\": 168223\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "Create expenses",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let expenseId = pm.response.json().data.id;\r",
+							"pm.collectionVariables.set(\"lastExpenseId\", expenseId);\r",
+							"\r",
+							"pm.test(\"Статус 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"ExpectData\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.data).to.have.property(\"carId\");\r",
+							"    pm.expect(json.data).to.have.property(\"id\");\r",
+							"    pm.expect(json.data).to.have.property(\"mileage\");\r",
+							"    pm.expect(json.data).to.have.property(\"totalCost\");\r",
+							" });\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Car ID is correct\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    let responseId = jsonData.data.carId;\r",
+							"    let expectedId = pm.collectionVariables.get(\"lastCarId\")\r",
+							"    pm.expect(responseId).to.eql(Number(expectedId));\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Expense ID is correct\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    let responseId = jsonData.data.id;\r",
+							"    let expectedId = pm.collectionVariables.get(\"lastExpenseId\")\r",
+							"    pm.expect(responseId).to.eql(Number(expectedId));\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let lastMileage = Number(pm.collectionVariables.get(\"lastMileage\") || 122);\r",
+							"let nextMileage = lastMileage + 1; \r",
+							"pm.collectionVariables.set(\"nextMileage\", nextMileage);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"carId\": {{lastCarId}},\r\n  \"reportedAt\": \"2025-10-06\",  // Use current date\r\n  \"mileage\": {{nextMileage}},\r\n  \"liters\": 11,\r\n  \"totalCost\": 11,\r\n  \"forceMileage\": false\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{projectURL}}expenses",
+					"host": [
+						"{{projectURL}}expenses"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'POST' \\\r\n  'https://qauto.forstudy.space/api/expenses' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"carId\": 1,\r\n  \"reportedAt\": \"2021-05-17\",\r\n  \"mileage\": 111,\r\n  \"liters\": 11,\r\n  \"totalCost\": 11,\r\n  \"forceMileage\": false\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "Edit_expenses/lastExpenseId",
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							"let previousMileage = Number(pm.collectionVariables.get(\"lastMileage\") || 122);\r",
+							"let nextMileage = previousMileage + 1;\r",
+							"pm.collectionVariables.set(\"nextMileage\", nextMileage);"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"let expenseId = pm.response.json().data.id;\r",
+							"pm.collectionVariables.set(\"lastExpenseId\", expenseId);\r",
+							"\r",
+							"pm.test(\"Статус 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"ExpectData\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.data).to.have.property(\"carId\");\r",
+							"    pm.expect(json.data).to.have.property(\"id\");\r",
+							"    pm.expect(json.data).to.have.property(\"mileage\");\r",
+							"    pm.expect(json.data).to.have.property(\"totalCost\");\r",
+							" });\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Car ID is correct\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    let responseId = jsonData.data.carId;\r",
+							"    let expectedId = pm.collectionVariables.get(\"lastCarId\")\r",
+							"    pm.expect(responseId).to.eql(Number(expectedId));\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Expense ID is correct\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    let responseId = jsonData.data.id;\r",
+							"    let expectedId = pm.collectionVariables.get(\"lastExpenseId\")\r",
+							"    pm.expect(responseId).to.eql((expectedId));\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"carId\":{{lastCarId}},\r\n  \"reportedAt\": \"2025-10-06\",  // Use current date\r\n  \"mileage\": 200,  \r\n  \"liters\": 11,\r\n  \"totalCost\": 11,\r\n  \"forceMileage\": false\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{projectURL}}expenses/{{lastExpenseId}}",
+					"host": [
+						"{{projectURL}}expenses"
+					],
+					"path": [
+						"{{lastExpenseId}}"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'PUT' \\\r\n  'https://qauto.forstudy.space/api/expenses/384473' \\\r\n  -H 'accept: application/json' \\\r\n  -H 'Content-Type: application/json' \\\r\n  -d '{\r\n  \"carId\": 1,\r\n  \"reportedAt\": \"2021-05-17\",\r\n  \"mileage\": 111,\r\n  \"liters\": 11,\r\n  \"totalCost\": 11,\r\n  \"forceMileage\": false\r\n}'"
+			},
+			"response": []
+		},
+		{
+			"name": "Deletes existing car(Id_!)",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Статус 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"ExpectData\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.data).to.have.property(\"carId\");\r",
+							"    });\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Car ID is correct\", function () {\r",
+							"    let jsonData = pm.response.json();\r",
+							"    let responseId = jsonData.data.carId;\r",
+							"    let expectedId = pm.collectionVariables.get(\"lastCarId\")\r",
+							"    pm.expect(responseId).to.eql(Number(expectedId));\r",
+							"});\r",
+							"\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{projectURL}}cars/{{lastCarId}}",
+					"host": [
+						"{{projectURL}}cars"
+					],
+					"path": [
+						"{{lastCarId}}"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://qauto.forstudy.space/api/cars/418406' \\\r\n  -H 'accept: application/json'"
+			},
+			"response": []
+		},
+		{
+			"name": "Deletes user's account and current user session",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Статус 200 OK\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response is JSON\", function () {\r",
+							"    pm.response.to.have.jsonBody();\r",
+							"});\r",
+							"\r",
+							"pm.test(\"status == ok\", function () {\r",
+							"    let json = pm.response.json();\r",
+							"    pm.expect(json.status).to.eql(\"ok\");\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Response time is less than 1000ms\", function () {\r",
+							"    pm.expect(pm.response.responseTime).to.be.below(1000);\r",
+							"});\r",
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [
+					{
+						"key": "accept",
+						"value": "application/json"
+					}
+				],
+				"url": {
+					"raw": "{{projectURL}}users",
+					"host": [
+						"{{projectURL}}users"
+					]
+				},
+				"description": "Generated from cURL: curl -X 'DELETE' \\\r\n  'https://qauto.forstudy.space/api/users' \\\r\n  -H 'accept: application/json'"
+			},
+			"response": []
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "projectURL",
+			"value": "https://qauto.forstudy.space/api/"
+		},
+		{
+			"key": "randomEmail",
+			"value": "test7573@test.com"
+		},
+		{
+			"key": "password",
+			"value": "Qwerty12345"
+		},
+		{
+			"key": "randomFirstName",
+			"value": "Name282"
+		},
+		{
+			"key": "randomLastName",
+			"value": "LastName216"
+		},
+		{
+			"key": "lastCarId",
+			"value": 419049
+		},
+		{
+			"key": "lastExpenseId",
+			"value": 384677
+		},
+		{
+			"key": "lastMileage",
+			"value": "122"
+		},
+		{
+			"key": "nextMileage",
+			"value": 123
+		}
+	]
+}
